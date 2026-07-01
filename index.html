@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capture os Corações ❤️</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <div class="backdrop">
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="orb"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <main>
+    <div class="tag">❤️ Missão Mary</div>
+    <h1>Capture os Corações</h1>
+    <p class="subtitle">Toque os corações dourados (2 pontos) e pegue os turquesa surpresa (5 pontos). Faça combos rápidos para multiplicar o amor!</p>
+
+    <section class="about">
+      <h2>O que é o jogo?</h2>
+      <p>Um mini desafio de reflexos e carinho feito por mim(matheus): toque os corações que caem antes de sumirem da tela. Cada acerto dá pontos, erros tiram seu combo. Bateu a meta, você desbloqueia a mensagem especial.</p>
+      <div class="about-grid">
+        <div class="about-card">
+          <strong>Objetivo</strong>
+          <span>Chegar à pontuação alvo antes de deixar muitos corações escaparem.</span>
+        </div>
+        <div class="about-card">
+          <strong>Tipos de coração</strong>
+          <span>❤️ vale 1 • 💛 vale 2 • 💎 vale 5 e recarrega o combo.</span>
+        </div>
+        <div class="about-card">
+          <strong>Combo</strong>
+          <span>Toque rápido em sequência para aumentar o multiplicador e encher a barra.</span>
+        </div>
+        <div class="about-card">
+          <strong>Modos</strong>
+          <span>Calminho, Médio ou Insano ajustam velocidade, spawn e meta de pontos.</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="panel">
+      <div class="score">
+        <span class="label">Pontuação</span>
+        <span class="value" id="pontuacao">0</span>
+        <span class="goal">/ <span id="objetivo">15</span></span>
+        <span class="pill" id="modo-pill">Médio</span>
+      </div>
+
+      <div class="barra-wrap">
+        <div id="barra"><div id="progresso"></div></div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><span>Tempo</span><span class="stat-value" id="tempo">0s</span></div>
+        <div class="stat"><span>Combo</span><span class="stat-value" id="combo">x1</span></div>
+        <div class="stat"><span>Erros</span><span class="stat-value" id="erros">0</span></div>
+        <div class="stat"><span>Recorde</span><span class="stat-value" id="recorde">0</span></div>
+      </div>
+
+      <div class="controls">
+        <label class="field">
+          <span>Modo</span>
+          <select id="dificuldade">
+            <option value="easy">Calminho</option>
+            <option value="normal" selected>Médio</option>
+            <option value="hard">Insano</option>
+          </select>
+        </label>
+        <button class="ghost" id="tema">🌙 Tema noite</button>
+        <button class="ghost" id="pausar">⏸ Pausar</button>
+        <button class="ghost" id="mutar">🔊 Som ligado</button>
+        <button class="primary" id="reiniciar">🔁 Recomeçar</button>
+      </div>
+
+      <div class="legend">
+        <span>❤️ comum vale 1</span>
+        <span>💛 dourado vale 2</span>
+        <span>💎 turquesa vale 5 + recarrega combo</span>
+        <span>Combo rápido = multiplicador de pontos</span>
+        <span>Erros reduzem o combo, tem que ser rapida meu bem😁</span>
+      </div>
+    </div>
+  </main>
+
+  <audio id="musica" autoplay loop preload="auto" playsinline>
+    <source src="c418 - subwoofer lullaby (slowed + rain) - zeekaybee.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="toast" id="toast"></div>
+
+  <div id="final">
+    <div class="modal-card">
+      <div class="badge">Meta alcançada!</div>
+      <h2>Você capturou meu coração 💖</h2>
+      <p id="final-frase">Se quando eu passei a mão no fogo eu não me queimei…</p>
+      <div class="final-stats">
+        <div><span>Tempo</span><br><strong id="final-tempo">0s</strong></div>
+        <div><span>Combo máximo</span><br><strong id="final-combo">x1</strong></div>
+        <div><span>Erros</span><br><strong id="final-erros">0</strong></div>
+        <div><span>Recorde</span><br><strong id="final-recorde">0</strong></div>
+      </div>
+      <button id="replay" class="primary">Jogar de novo</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
